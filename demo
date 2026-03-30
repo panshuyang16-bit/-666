@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>密室404 — 英语关卡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@300;400;700&display=swap');
+
+:root {
+  --bg: #0f0f14;
+  --card: #16161e;
+  --card2: #1c1c26;
+  --border: #2c2c3e;
+  --border2: #3a3a52;
+  --cyan: #4fc3f7;
+  --cyan-glow: rgba(79,195,247,0.15);
+  --amber: #ffb74d;
+  --amber-glow: rgba(255,183,77,0.12);
+  --green: #69f0ae;
+  --green-glow: rgba(105,240,174,0.12);
+  --red: #ff5252;
+  --red-glow: rgba(255,82,82,0.12);
+  --text: #e0e0f0;
+  --text-dim: #7070a0;
+  --text-muted: #40405a;
+  --mono: 'Space Mono', monospace;
+  --sans: 'Noto Sans SC', sans-serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  min-height: 100vh;
+  font-size: 15px;
+}
+
+/* top-bar removed */
+
+/* 主容器 */
+.main {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 20px 16px 80px;
+}
+
+/* ── 场景块 ── */
+.scene-block {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.scene-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--card2);
+  border-bottom: 1px solid var(--border);
+}
+
+.scene-label .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 6px var(--cyan);
+  flex-shrink: 0;
+  animation: dot-blink 2s infinite;
+}
+
+@keyframes dot-blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.scene-label-text {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  font-family: var(--mono);
+}
+
+.scene-location {
+  font-size: 13px;
+  color: var(--cyan);
+  font-family: var(--mono);
+  margin-left: auto;
+  letter-spacing: 1px;
+}
+
+.scene-ascii {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text-dim);
+  padding: 20px 20px;
+  border-bottom: 1px solid var(--border);
+  white-space: pre;
+  overflow-x: auto;
+  background: rgba(0,0,0,0.25);
+}
+
+.scene-ascii .hi { color: var(--cyan); }
+.scene-ascii .hi2 { color: var(--amber); }
+
+.scene-story {
+  padding: 20px 20px;
+  font-size: 16px;
+  line-height: 2.1;
+  color: var(--text);
+}
+
+.scene-story em { color: var(--cyan); font-style: normal; font-weight: 700; }
+.scene-story b { color: var(--amber); }
+
+/* ── 任务块 ── */
+.task-block {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.task-header {
+  padding: 12px 16px;
+  background: var(--card2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.task-step-badge {
+  background: var(--amber-glow);
+  border: 1px solid var(--amber);
+  color: var(--amber);
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  letter-spacing: 1px;
+  flex-shrink: 0;
+}
+
+.task-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.task-body {
+  padding: 16px;
+}
+
+/* 选择按钮 */
+.choices-hint {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+  line-height: 1.8;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.choice-btn {
+  background: var(--card2);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  padding: 10px 18px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.choice-btn .icon { font-size: 18px; }
+
+.choice-btn:hover {
+  border-color: var(--cyan);
+  background: var(--cyan-glow);
+  color: var(--cyan);
+}
+
+.choice-btn.selected {
+  border-color: var(--cyan);
+  background: var(--cyan-glow);
+  color: var(--cyan);
+  pointer-events: none;
+}
+
+.choice-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* 英语输入区 */
+.english-section {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border);
+  display: none;
+  animation: slide-in 0.2s ease;
+}
+
+.english-section.show { display: block; }
+
+@keyframes slide-in {
+  from { opacity:0; transform:translateY(-8px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.english-task-desc {
+  background: var(--amber-glow);
+  border: 1px solid rgba(255,183,77,0.3);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text-dim);
+}
+
+.english-task-desc .target {
+  color: var(--amber);
+  font-weight: 700;
+  font-size: 14px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* attempt row and hint button removed — data tracked in backend only */
+
+/* 输入框 */
+.input-box {
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  margin-bottom: 10px;
+}
+
+.input-box.focused { border-color: var(--cyan); box-shadow: 0 0 0 3px var(--cyan-glow); }
+.input-box.error   { border-color: var(--red);  box-shadow: 0 0 0 3px var(--red-glow); }
+.input-box.ok      { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-glow); }
+
+.input-inner {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  background: rgba(0,0,0,0.2);
+}
+
+.input-prompt {
+  font-family: var(--mono);
+  color: var(--cyan);
+  font-size: 16px;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.txt {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 14px;
+  padding: 10px 4px;
+  caret-color: var(--cyan);
+  min-width: 0;
+}
+
+.txt::placeholder { color: var(--text-muted); font-size: 13px; }
+
+.exec-btn {
+  background: var(--cyan);
+  color: #0a0a14;
+  border: none;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 8px 16px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.exec-btn:hover { background: #81d4fa; box-shadow: 0 0 12px var(--cyan-glow); }
+.exec-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* 加载 */
+.loading {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.loading.show { display: flex; }
+.spin {
+  width: 14px; height: 14px;
+  border: 2px solid var(--border2);
+  border-top-color: var(--cyan);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* 反馈 */
+.feedback {
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.8;
+  display: none;
+  margin-bottom: 10px;
+}
+.feedback.show { display: block; animation: slide-in 0.2s ease; }
+.feedback.error { background: var(--red-glow); border: 1px solid rgba(255,82,82,0.4); color: #ffaaaa; }
+.feedback.ok    { background: var(--green-glow); border: 1px solid rgba(105,240,174,0.4); color: #aaffcc; }
+.feedback.hint  { background: var(--amber-glow); border: 1px solid rgba(255,183,77,0.3); color: var(--amber); }
+
+.feedback-title {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-family: var(--mono);
+  opacity: 0.7;
+  margin-bottom: 4px;
+}
+
+/* 继续按钮 */
+.continue-btn {
+  display: none;
+  width: 100%;
+  background: var(--green);
+  color: #0a0a14;
+  border: none;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 15px;
+  padding: 13px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.15s;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+.continue-btn:hover { background: #a5f3c8; box-shadow: 0 0 16px var(--green-glow); }
+.continue-btn.show { display: block; animation: slide-in 0.3s ease; }
+
+/* 照片卡片 */
+.photo-card {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.photo-card-title {
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  font-family: var(--mono);
+  margin-bottom: 12px;
+}
+
+.photo-items {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.photo-item {
+  flex: 1;
+  text-align: center;
+  padding: 12px 8px;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.photo-item .p-icon { font-size: 26px; display: block; margin-bottom: 6px; }
+.photo-item .p-word {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.photo-item .p-word.lit { color: var(--cyan); }
+
+.photo-back {
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 10px 12px;
+  font-size: 13px;
+  min-height: 42px;
+  transition: all 0.3s;
+}
+
+.photo-back.smudge {
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(50,35,5,0.9),
+    rgba(50,35,5,0.9) 3px,
+    rgba(35,22,2,0.9) 3px,
+    rgba(35,22,2,0.9) 6px
+  );
+  color: transparent;
+  user-select: none;
+}
+
+.photo-back.revealed {
+  color: var(--cyan);
+  font-style: italic;
+  border-color: rgba(79,195,247,0.3);
+}
+
+/* 骰子 */
+.dice-block {
+  text-align: center;
+  padding: 20px 0 8px;
+}
+
+.dice-context {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+.dice-context em { color: var(--text); font-style: normal; }
+
+.dice-roll-btn {
+  background: var(--card2);
+  border: 2px solid var(--amber);
+  color: var(--amber);
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 16px;
+  padding: 14px 36px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.15s;
+  letter-spacing: 1px;
+}
+
+.dice-roll-btn:hover {
+  background: var(--amber-glow);
+  box-shadow: 0 0 20px var(--amber-glow);
+  transform: translateY(-2px);
+}
+
+.dice-roll-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+.dice-result-area {
+  display: none;
+  margin-top: 20px;
+  animation: slide-in 0.3s ease;
+}
+.dice-result-area.show { display: block; }
+
+.dice-num {
+  font-family: var(--mono);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.dice-num.success { color: var(--green); text-shadow: 0 0 24px rgba(105,240,174,0.5); }
+.dice-num.fail    { color: var(--red);   text-shadow: 0 0 24px rgba(255,82,82,0.5); }
+
+.dice-verdict {
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-family: var(--mono);
+  margin-bottom: 10px;
+}
+.dice-verdict.success { color: var(--green); }
+.dice-verdict.fail    { color: var(--red); }
+
+.dice-flavor {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.8;
+  max-width: 400px;
+  margin: 0 auto;
+}
+.dice-flavor b { color: var(--cyan); }
+
+/* 箱子进度 */
+.box-progress {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.box-slot {
+  flex: 1;
+  text-align: center;
+  padding: 10px 6px;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+
+.box-slot.active { border-color: var(--amber); background: var(--amber-glow); }
+.box-slot.done   { border-color: var(--green); background: var(--green-glow); }
+
+.box-slot .bs-icon { font-size: 22px; display: block; margin-bottom: 4px; }
+.box-slot .bs-word {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.box-slot.done .bs-word   { color: var(--green); }
+.box-slot.active .bs-word { color: var(--amber); }
+
+/* 结局 */
+.ending {
+  display: none;
+  border-radius: 8px;
+  padding: 36px 24px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.ending.show { display: block; animation: slide-in 0.4s ease; }
+
+.ending.win1 { background: var(--cyan-glow); border: 1px solid rgba(79,195,247,0.4); }
+.ending.win2 { background: var(--green-glow); border: 1px solid rgba(105,240,174,0.4); }
+.ending.fail { background: var(--red-glow); border: 1px solid rgba(255,82,82,0.4); }
+
+.ending-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 3px;
+  opacity: 0.6;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+.ending.win1 .ending-tag { color: var(--cyan); }
+.ending.win2 .ending-tag { color: var(--green); }
+.ending.fail .ending-tag { color: var(--red); }
+
+.ending-title {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  letter-spacing: 2px;
+}
+.ending.win1 .ending-title { color: var(--cyan); }
+.ending.win2 .ending-title { color: var(--green); }
+.ending.fail .ending-title { color: var(--red); }
+
+.ending-story {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.9;
+  max-width: 480px;
+  margin: 0 auto 24px;
+}
+
+.ending-stats {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  margin: 20px 0 28px;
+  flex-wrap: wrap;
+}
+
+.e-stat { text-align: center; }
+.e-stat-val { font-size: 32px; font-weight: 700; color: var(--cyan); font-family: var(--mono); }
+.e-stat-lbl { font-size: 11px; color: var(--text-dim); letter-spacing: 1px; margin-top: 2px; }
+
+.restart-btn {
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--text-dim);
+  font-family: var(--sans);
+  font-size: 14px;
+  padding: 10px 28px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.15s;
+  margin-bottom: 20px;
+}
+.restart-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+/* 数据日志 */
+.data-log {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 16px;
+  text-align: left;
+}
+
+.data-log-title {
+  padding: 8px 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 2px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(0,0,0,0.2);
+}
+
+.data-log-body {
+  padding: 12px 14px;
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 2.2;
+  font-family: var(--mono);
+}
+
+.data-log-body .lv { color: var(--cyan); }
+.data-log-body .lf { color: var(--red); }
+
+/* 20s idle hint */
+.idle-tip {
+  display: none;
+  background: var(--amber-glow);
+  border: 1px solid rgba(255,183,77,0.3);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--amber);
+  margin-bottom: 10px;
+  line-height: 1.7;
+}
+.idle-tip.show { display: block; animation: slide-in 0.3s ease; }
+
+/* 分隔线 */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 20px 0;
+}
+
+/* ── 错误弹窗 ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: pointer;
+  animation: modal-bg-in 0.2s ease;
+}
+
+@keyframes modal-bg-in {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+
+.modal-box {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 24px 24px 20px;
+  max-width: 480px;
+  width: 100%;
+  position: relative;
+  animation: modal-box-in 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  overflow: hidden;
+}
+
+@keyframes modal-box-in {
+  from { opacity:0; transform:scale(0.88) translateY(12px); }
+  to   { opacity:1; transform:scale(1) translateY(0); }
+}
+
+/* 倒计时进度条 — 底部 */
+.modal-timer-bar {
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 3px;
+  background: var(--red);
+  border-radius: 0 0 0 12px;
+  width: 100%;
+  transform-origin: left;
+  animation: timer-shrink 20s linear forwards;
+}
+
+@keyframes timer-shrink {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+.modal-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-tag .countdown {
+  margin-left: auto;
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.modal-error-text {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #ffbbbb;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-hint-label {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--amber);
+  font-family: var(--mono);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.modal-hint-text {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--amber);
+}
+
+.modal-dismiss {
+  margin-top: 16px;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+  letter-spacing: 1px;
+}
+</style>
+</head>
+<body>
+
+<!-- top bar removed -->
+<div class="main" id="mainArea">
+
+  <!-- 结局（隐藏） -->
+  <div class="ending win1" id="endWin1">
+    <div class="ending-tag">✦ 特殊结局</div>
+    <div class="ending-title">成功逃脱</div>
+    <div class="ending-story">你爬过通风管道，冷空气扑面而来。实验室消失在黑暗中。你的直觉——还有你的英语——带你走了一条最快的路。</div>
+    <div class="ending-stats">
+      <div class="e-stat"><div class="e-stat-val" id="e1-att">—</div><div class="e-stat-lbl">总尝试次数</div></div>
+      <div class="e-stat"><div class="e-stat-val" id="e1-first">—</div><div class="e-stat-lbl">首次通过率</div></div>
+      <div class="e-stat"><div class="e-stat-val" id="e1-retry">—</div><div class="e-stat-lbl">改写成功次数</div></div>
+    </div>
+    <button class="restart-btn" onclick="restart()">重新开始</button>
+    <div class="data-log" id="log1"></div>
+  </div>
+
+  <div class="ending win2" id="endWin2">
+    <div class="ending-tag">✦ 正常结局</div>
+    <div class="ending-title">解锁成功</div>
+    <div class="ending-story">箱子里有一扇隐藏的门。你输入了三个词——照片上的三样东西——锁弹开了。月光从门缝透进来。你自由了。</div>
+    <div class="ending-stats">
+      <div class="e-stat"><div class="e-stat-val" id="e2-att">—</div><div class="e-stat-lbl">总尝试次数</div></div>
+      <div class="e-stat"><div class="e-stat-val" id="e2-first">—</div><div class="e-stat-lbl">首次通过率</div></div>
+      <div class="e-stat"><div class="e-stat-val" id="e2-retry">—</div><div class="e-stat-lbl">改写成功次数</div></div>
+    </div>
+    <button class="restart-btn" onclick="restart()">重新开始</button>
+    <div class="data-log" id="log2"></div>
+  </div>
+
+  <div class="ending fail" id="endFail">
+    <div class="ending-tag">✗ 游戏结束</div>
+    <div class="ending-title">房间被淹</div>
+    <div class="ending-story">水管突然断裂，水迅速蔓延。你选错了方向。</div>
+    <div class="ending-stats">
+      <div class="e-stat"><div class="e-stat-val" id="ef-att">—</div><div class="e-stat-lbl">总尝试次数</div></div>
+    </div>
+    <button class="restart-btn" onclick="restart()">再试一次</button>
+  </div>
+
+</div>
+
+<script>
+// ════════════════════════════════════════════
+// 游戏状态
+// ════════════════════════════════════════════
+const G = {
+  branch: null,        // 'a' | 'b'
+  diceSuccess: false,
+  phase: 'start',
+  totalAtt: 0,
+  firstSuccess: 0,     // 第一次就写对
+  retrySuccess: 0,     // 出错后改写成功
+  log: [],
+  idleTimer: null,
+  boxStep: 0,
+};
+
+const TOTAL_STEPS = 6; // 进度条格数
+let currentStep = 0;
+
+// ════════════════════════════════════════════
+// 进度条
+// ════════════════════════════════════════════
+function initPills() { /* removed */ }
+function setStep(n) { currentStep = n; }
+
+// ════════════════════════════════════════════
+// 工具函数
+// ════════════════════════════════════════════
+function $(id) { return document.getElementById(id); }
+
+function html(id, content) { $(id).innerHTML = content; }
+
+function show(id)  { const el = $(id); if(el){ el.classList.add('show'); } }
+function hide(id)  { const el = $(id); if(el){ el.classList.remove('show'); } }
+
+function disableInputs(inputId, btnId) {
+  const i = $(inputId), b = $(btnId);
+  if(i) i.disabled = true;
+  if(b) b.disabled = true;
+}
+
+function enableInputs(inputId, btnId) {
+  const i = $(inputId), b = $(btnId);
+  if(i){ i.disabled = false; i.focus(); }
+  if(b) b.disabled = false;
+}
+
+function setLoading(id, on) {
+  const el = $(id);
+  if(!el) return;
+  el.classList.toggle('show', on);
+}
+
+function showFeedback(id, titleId, type, title, body) {
+  const el = $(id);
+  if(!el) return;
+  el.className = `feedback show ${type}`;
+  if(titleId) $(titleId).textContent = title;
+  // find last div child for body
+  const divs = el.querySelectorAll('div');
+  if(divs.length > 1) divs[divs.length-1].innerHTML = body;
+  else el.innerHTML = `<div class="feedback-title">${title}</div><div>${body}</div>`;
+}
+
+function incAtt() {
+  G.totalAtt++;
+}
+
+// Idle hint
+const HINTS = {
+  'open_drawer': '试试：I open the drawer. / I pull open the drawer.',
+  'turn_on_lamp': '试试：I turn on the lamp. / I switch on the lamp.',
+  'wipe_photo': '试试：I wipe the back of the photo. / I rub the smudge.',
+  'go_to_table': '试试：I walk to the table. / I approach the table.',
+  'go_to_lamp':  '试试：I walk to the lamp. / I go to the lamp.',
+  'vent_command':'试试：I open the large door. / Open the large door.',
+  'box_sweet':   '第一个物品是糖果，英文：sweet',
+  'box_jacket':  '第二个物品是夹克，英文：jacket',
+  'box_belt':    '第三个物品是腰带，英文：belt',
+  'examine_pipe':'试试：I examine the water pipe. / I check the pipe.',
+};
+
+function startIdle(key) {
+  clearIdle();
+  G.idleTimer = setTimeout(() => {
+    const tip = HINTS[key] || '试试在句子里加一个动词。';
+    const el = document.getElementById('idleTip');
+    if(el){ el.textContent = '💡 ' + tip; el.classList.add('show'); }
+  }, 20000);
+}
+
+function clearIdle() {
+  if(G.idleTimer) clearTimeout(G.idleTimer);
+  G.idleTimer = null;
+  const el = document.getElementById('idleTip');
+  if(el) el.classList.remove('show');
+}
+
+// ════════════════════════════════════════════
+// Claude API
+// ════════════════════════════════════════════
+async function callClaude(validator, userInput) {
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 30000);
+
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      signal: controller.signal,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 200,
+        system: `You are an English sentence evaluator. Be extremely brief.\n${validator}\nYou MUST start your reply with either PASS| or FAIL| — nothing else before it.`,
+        messages: [{ role: 'user', content: `Input: "${userInput}"` }]
+      })
+    });
+
+    clearTimeout(timeout);
+    const data = await res.json();
+    const text = data.content.map(b => b.text||'').join('').trim();
+
+    // 如果响应不是标准格式，尝试智能判断
+    if (!text.startsWith('PASS|') && !text.startsWith('FAIL|')) {
+      const lower = text.toLowerCase();
+      if (lower.includes('pass') || lower.includes('correct') || lower.includes('good')) {
+        return 'PASS|Correct!';
+      }
+      return 'FAIL|' + text;
+    }
+    return text;
+  } catch(e) {
+    if (e.name === 'AbortError') return 'FAIL|网络超时，请重试。';
+    return 'FAIL|连接出错，请重试。';
+  }
+}
+
+// ════════════════════════════════════════════
+// 主渲染
+// ════════════════════════════════════════════
+function renderScene(titleText, locationText, ascii, story) {
+  return `
+  <div class="scene-block">
+    <div class="scene-label">
+      <div class="dot"></div>
+      <span class="scene-label-text">当前场景</span>
+      <span class="scene-location">${locationText}</span>
+    </div>
+    ${ascii ? `<div class="scene-ascii">${ascii}</div>` : ''}
+    <div class="scene-story">${story}</div>
+  </div>`;
+}
+
+function renderTask(badge, title, body) {
+  return `
+  <div class="task-block">
+    <div class="task-header">
+      <span class="task-step-badge">${badge}</span>
+      <span class="task-title">${title}</span>
+    </div>
+    <div class="task-body">${body}</div>
+  </div>`;
+}
+
+function englishInput(inputId, execFn, placeholder, hintKey, taskDesc, targetLabel) {
+  return `
+    <div class="english-section show" id="engSection">
+      <div class="idle-tip" id="idleTip"></div>
+      <div class="english-task-desc">
+        <span class="target">✏️ 英语任务：${targetLabel}</span>
+        ${taskDesc}
+      </div>
+      <div class="input-box focused" id="inputBox">
+        <div class="input-inner">
+          <span class="input-prompt">$</span>
+          <input class="txt" id="${inputId}" placeholder="${placeholder}" autocomplete="off" spellcheck="false"
+            onfocus="startIdle('${hintKey}')" oninput="clearIdle()"
+            onkeydown="if(event.key==='Enter') ${execFn}()" />
+          <button class="exec-btn" id="execBtn" onclick="${execFn}()">确认</button>
+        </div>
+      </div>
+      <div class="loading" id="loadingIndicator"><div class="spin"></div><span>AI 正在分析你的句子…</span></div>
+      <div class="feedback" id="feedbackBox"><div class="feedback-title" id="fbTitle"></div><div id="fbBody"></div></div>
+      <button class="continue-btn" id="continueBtn">继续 ▶</button>
+    </div>`;
+}
+
+function showHintManual(key) {
+  const tip = HINTS[key] || '试试在句子里加一个动词。';
+  showFeedback('feedbackBox','fbTitle','hint','💡 提示', tip);
+}
+
+// ════════════════════════════════════════════
+// 阶段 0：开始 — 选择探索目标
+// ════════════════════════════════════════════
+function phaseStart() {
+  G.phase = 'start';
+  setStep(0);
+  clearIdle();
+
+  const ascii = `  ┌───────────────────────────────────────┐
+  │  <span class="hi2">💡 墙上的灯</span>         <span class="hi">🪵 木桌</span>            │
+  │                                         │
+  │     ░░░ 房间昏暗，充满灰尘 ░░░          │
+  │                                         │
+  │  [出口 — 已上锁]              [通风口?] │
+  └───────────────────────────────────────┘`;
+
+  const story = `你在一间<em>上锁的房间</em>里醒来。灰尘漂浮在空气中。你看到两样东西：靠墙的一张<em>木桌</em>，还有门旁的一盏<em>灯</em>。出口被锁住了，你需要找到逃脱的方法。`;
+
+  const taskBody = `
+    <div class="choices-hint">你想先去哪里？选择之后，需要用英文句子描述你的行动。</div>
+    <div class="choices">
+      <button class="choice-btn" id="choiceA" onclick="chooseTarget('a',this)">
+        <span class="icon">🪵</span> 走向木桌
+      </button>
+      <button class="choice-btn" id="choiceB" onclick="chooseTarget('b',this)">
+        <span class="icon">💡</span> 走向灯
+      </button>
+    </div>
+    <div id="afterChoice"></div>`;
+
+  $('mainArea').innerHTML =
+    renderScene('', '废弃实验室 · 入口', ascii, story) +
+    renderTask('第一步', '选择探索方向', taskBody) +
+    `<div id="endWin1" class="ending win1"></div>
+     <div id="endWin2" class="ending win2"></div>
+     <div id="endFail" class="ending fail"></div>`;
+}
+
+let phaseAttCount = 0;
+
+function chooseTarget(branch, btn) {
+  G.branch = branch;
+  document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+  btn.classList.add('selected');
+  phaseAttCount = 0;
+
+  const label = branch === 'a' ? '走向木桌（go to the table）' : '走向灯（go to the lamp）';
+  const hintKey = branch === 'a' ? 'go_to_table' : 'go_to_lamp';
+  const placeholder = branch === 'a' ? 'e.g. I walk to the table.' : 'e.g. I go to the lamp.';
+
+  $('afterChoice').innerHTML = englishInput(
+    'inp0', 'checkGoTo', placeholder, hintKey,
+    '用英文写一句话，描述你走向目标的动作。',
+    label
+  );
+  $('continueBtn').onclick = () => {
+    if (branch === 'a') phaseTableOpen();
+    else phaseLampOpen();
+  };
+}
+
+async function checkGoTo() {
+  const inp = $('inp0'); if(!inp) return;
+  const val = inp.value.trim(); if(!val) return;
+
+  phaseAttCount++;
+  incAtt();
+  clearIdle();
+
+  disableInputs('inp0','execBtn');
+  setLoading('loadingIndicator', true);
+  hide('feedbackBox');
+  hide('continueBtn');
+
+  const isA = G.branch === 'a';
+  const validator = isA
+    ? `Judge if the sentence means "walk to / go to / approach / move to the table / wooden table".
+Subject + verb (walk/go/move/head/approach) + destination (table/wooden table). Imperative ok.
+PASS|Correct!
+FAIL|[what is wrong in English + one tip]`
+    : `Judge if the sentence means "walk to / go to / approach the lamp / light".
+Subject + verb + destination (lamp/light). Imperative ok.
+PASS|Correct!
+FAIL|[what is wrong in English + one tip]`;
+
+  const result = await callClaude(validator, val);
+  setLoading('loadingIndicator', false);
+  enableInputs('inp0','execBtn');
+
+  if (result.startsWith('PASS|')) {
+    if (phaseAttCount === 1) G.firstSuccess++;
+    else G.retrySuccess++;
+    G.log.push({ step: isA ? '走向木桌' : '走向灯', att: phaseAttCount, ok: true });
+    $('inputBox').className = 'input-box ok';
+    showFeedback('feedbackBox','fbTitle','ok','✓ 句子正确', '很好！继续推进剧情。');
+    show('continueBtn');
+    phaseAttCount = 0;
+  } else {
+    $('inputBox').className = 'input-box error';
+    const hk = isA ? 'go_to_table' : 'go_to_lamp';
+    showErrorModal(result.slice(5), hk);
+    inp.value = '';
+  }
+}
+
+// ════════════════════════════════════════════
+// 阶段 A：木桌 → 拉开抽屉
+// ════════════════════════════════════════════
+function phaseTableOpen() {
+  G.phase = 'table_open';
+  setStep(1);
+  clearIdle();
+  phaseAttCount = 0;
+
+  const ascii = `  ┌───────────────────────────────────────┐
+  │   <span class="hi">[抽屉 — 关闭]</span>                        │
+  │   ┌──────────────────────────────┐     │
+  │   │  木桌表面布满灰尘            │     │
+  │   │  有一个抽屉                  │     │
+  │   └──────────────────────────────┘     │
+  └───────────────────────────────────────┘`;
+
+  const story = `你走近<em>木桌</em>。桌面积满了灰尘。桌子下面有一个<em>抽屉</em>，似乎里面有什么东西。`;
+
+  const taskBody = `
+    <div class="choices-hint">你看到了木桌上的抽屉。</div>
+    <div class="choices">
+      <button class="choice-btn selected" disabled><span class="icon">🗄️</span> 拉开抽屉</button>
+    </div>
+    ${englishInput('inp1','checkOpenDrawer','e.g. I open the drawer.','open_drawer','用英文句子描述你拉开抽屉的动作。','拉开抽屉（open the drawer）')}`;
+
+  $('mainArea').innerHTML =
+    renderScene('','废弃实验室 · 木桌区', ascii, story) +
+    renderTask('第二步', '检查木桌', taskBody) +
+    `<div id="endWin1" class="ending win1"></div>
+     <div id="endWin2" class="ending win2"></div>
+     <div id="endFail" class="ending fail"></div>`;
+
+  $('continueBtn').onclick = phasePhoto;
+}
+
+async function checkOpenDrawer() {
+  const inp = $('inp1'); if(!inp) return;
+  const val = inp.value.trim(); if(!val) return;
+
+  phaseAttCount++;
+  incAtt();
+
+  clearIdle();
+
+  disableInputs('inp1','execBtn');
+  setLoading('loadingIndicator', true);
+  hide('feedbackBox'); hide('continueBtn');
+
+  const v = `Judge if the sentence means "open / pull open / pull out / open up the drawer".
+Subject + verb (open/pull/draw) + object (drawer). 
+PASS|Correct!
+FAIL|[error + tip]`;
+
+  const r = await callClaude(v, val);
+  setLoading('loadingIndicator', false);
+  enableInputs('inp1','execBtn');
+
+  if (r.startsWith('PASS|')) {
+    if(phaseAttCount===1) G.firstSuccess++; else G.retrySuccess++;
+    G.log.push({step:'拉开抽屉', att:phaseAttCount, ok:true});
+    $('inputBox').className='input-box ok';
+    showFeedback('feedbackBox','fbTitle','ok','✓ 句子正确', '很好！继续推进剧情。');
+    show('continueBtn');
+    phaseAttCount = 0;
+  } else {
+    $('inputBox').className='input-box error';
+    showErrorModal(r.slice(5), 'open_drawer');
+    inp.value='';
+  }
+}
+
+// ════════════════════════════════════════════
+// 阶段 A2：查看照片 → 掷骰子
+// ════════════════════════════════════════════
+function phasePhoto() {
+  G.phase = 'photo';
+  setStep(2);
+  clearIdle();
+  phaseAttCount = 0;
+
+  const story = `抽屉里有一张<em>旧照片</em>。正面画着三样东西：<b>一颗糖（sweet）、一件夹克（jacket）、一条腰带（belt）</b>。照片背面有字，但被<em>污渍</em>盖住了，看不清楚。`;
+
+  const photoCard = `
+    <div class="photo-card">
+      <div class="photo-card-title">📷 照片 — 正面</div>
+      <div class="photo-items">
+        <div class="photo-item"><span class="p-icon">🍬</span><span class="p-word lit">SWEET</span></div>
+        <div class="photo-item"><span class="p-icon">🧥</span><span class="p-word lit">JACKET</span></div>
+        <div class="photo-item"><span class="p-icon">👔</span><span class="p-word lit">BELT</span></div>
+      </div>
+      <div style="font-size:12px;color:var(--text-dim);margin-bottom:6px;font-family:var(--mono)">📷 照片 — 背面</div>
+      <div class="photo-back smudge" id="photoBackText">████████████████████████████████</div>
+    </div>`;
+
+  const taskBody = photoCard + englishInput(
+    'inp2', 'checkWipePhoto', 'e.g. I wipe the back of the photo.',
+    'wipe_photo', '用英文句子描述你擦拭照片背面的动作。',
+    '擦拭照片背面（wipe / clean the photo）'
+  );
+
+  $('mainArea').innerHTML =
+    renderScene('','废弃实验室 · 木桌区', '', story) +
+    renderTask('第三步', '擦拭照片背面', taskBody) +
+    `<div id="endWin1" class="ending win1"></div>
+     <div id="endWin2" class="ending win2"></div>
+     <div id="endFail" class="ending fail"></div>`;
+
+  $('continueBtn').onclick = phaseDice;
+}
+
+async function checkWipePhoto() {
+  const inp = $('inp2'); if(!inp) return;
+  const val = inp.value.trim(); if(!val) return;
+
+  phaseAttCount++;
+  incAtt();
+
+  clearIdle();
+
+  disableInputs('inp2','execBtn');
+  setLoading('loadingIndicator', true);
+  hide('feedbackBox'); hide('continueBtn');
+
+  const v = `Judge if the sentence means "wipe / clean / rub / scrub the back of the photo / the smudge / the dirt".
+Subject + verb (wipe/clean/rub/scrub/brush) + object (photo/back/smudge/dirt).
+PASS|Correct!
+FAIL|[error + tip]`;
+
+  const r = await callClaude(v, val);
+  setLoading('loadingIndicator', false);
+  enableInputs('inp2','execBtn');
+
+  if (r.startsWith('PASS|')) {
+    if(phaseAttCount===1) G.firstSuccess++; else G.retrySuccess++;
+    G.log.push({step:'擦拭照片', att:phaseAttCount, ok:true});
+    $('inputBox').className='input-box ok';
+    showFeedback('feedbackBox','fbTitle','ok','✓ 句子正确', '很好！继续推进剧情。');
+    // 揭示背面
+    const back = $('photoBackText');
+    if(back){ back.className='photo-back revealed'; back.textContent='"检查通风管道。" — 铅笔字'; }
+    show('continueBtn');
+    phaseAttCount = 0;
+  } else {
+    $('inputBox').className='input-box error';
+    showErrorModal(r.slice(5), 'wipe_photo');
+    inp.value='';
+  }
+}
+
+// ════════════════════════════════════════════
+// 阶段 B：灯 → 开灯
+// ════════════════════════════════════════════
+function phaseLampOpen() {
+  G.phase = 'lamp_open';
+  setStep(1);
+  clearIdle();
+  phaseAttCount = 0;
+
+  const ascii = `  ┌───────────────────────────────────────┐
+  │  <span class="hi2">💡 [灯 — 已关闭]</span>                      │
+  │                                         │
+  │   旁边的墙上有划痕                      │
+  │   开关就在灯下方                        │
+  └───────────────────────────────────────┘`;
+
+  const story = `你走近墙上的<em>灯</em>。灯是关着的，开关就在下方。灯旁边的墙上有几道<em>划痕</em>，但光线太暗，看不清楚。`;
+
+  const taskBody = `
+    <div class="choices-hint">你看到了灯的开关。</div>
+    <div class="choices">
+      <button class="choice-btn selected" disabled><span class="icon">💡</span> 打开灯的开关</button>
+    </div>
+    ${englishInput('inp1b','checkTurnOnLamp','e.g. I turn on the lamp.','turn_on_lamp','用英文句子描述你打开灯的动作。','打开灯（turn on the lamp）')}`;
+
+  $('mainArea').innerHTML =
+    renderScene('','废弃实验室 · 灯旁', ascii, story) +
+    renderTask('第二步', '打开灯', taskBody) +
+    `<div id="endWin1" class="ending win1"></div>
+     <div id="endWin2" class="ending win2"></div>
+     <div id="endFail" class="ending fail"></div>`;
+
+  $('continueBtn').onclick = phaseLampClue;
+}
+
+async function checkTurnOnLamp() {
+  const inp = $('inp1b'); if(!inp) return;
+  const val = inp.value.trim(); if(!val) return;
+
+  phaseAttCount++;
+  incAtt();
+
+  clearIdle();
+
+  disableInputs('inp1b','execBtn');
+  setLoading('loadingIndicator', true);
+  hide('feedbackBox'); hide('continueBtn');
+
+  const v = `Judge if the sentence means "turn on / switch on / flick on / put on the lamp / light / switch".
+Subject + verb phrase (turn on/switch on/flick on/put on) + object (lamp/light/switch).
+PASS|Correct!
+FAIL|[error + tip]`;
+
+  const r = await callClaude(v, val);
+  setLoading('loadingIndicator', false);
+  enableInputs('inp1b','execBtn');
+
+  if (r.startsWith('PASS|')) {
+    if(phaseAttCount===1) G.firstSuccess++; else G.retrySuccess++;
+    G.log.push({step:'打开灯', att:phaseAttCount, ok:true});
+    $('inputBox').className='input-box ok';
+    showFeedback('feedbackBox','fbTitle','ok','✓ 句子正确', '很好！继续推进剧情。');
+    show('continueBtn');
+    phaseAttCount = 0;
+  } else {
+    $('inputBox').className='input-box error';
+    showErrorModal(r.slice(5), 'turn_on_lamp');
+    inp.value='';
+  }
+}
+
+// ════════════════════════════════════════════
+// 阶段 B2：灯亮了，看到图案
+// ════════════════════════════════════════════
+function phaseLampClue() {
+  G.phase = 'lamp_clue';
+  setStep(2);
+  clearIdle();
+
+  const photoCard = `
+    <div class="photo-card">
+      <div class="photo-card-title">🪧 墙上的图案（灯光下可见）</div>
+      <div class="photo-items">
+        <div class="photo-item"><span class="p-icon">🍬</span><span class="p-word lit">SWEET</span></div>
+        <div class="photo-item"><span class="p-icon">🧥</span><span class="p-word lit">JACKET</span></div>
+        <div class="photo-item"><span class="p-icon">👔</span><span class="p-word lit">BELT</span></div>
+      </div>
+      <div style="font-size:13px;color:var(--text-dim);margin-top:8px;line-height:1.8">
+        灯一直在<b style="color:var(--amber)">闪烁</b>……开——关——开——关，节奏好像有些规律？
+      </div>
+    </div>`;
+
+  const story = `灯亮了！墙上的划痕在灯光下清晰可见：<b>三个图案——糖、夹克、腰带</b>。但是，灯一直在<em>不规则地闪烁</em>，好像在传递什么信号……`;
+
+  $('mainArea').innerHTML =
+    renderScene('','废弃实验室 · 灯旁', '', story) +
+    `<div class="task-block">
+      <div class="task-header">
+        <span class="task-step-badge">发现</span>
+        <span class="task-title">灯光下的线索</span>
+      </div>
+      <div class="task-body">
+        ${photoCard}
+        <button class="continue-btn show" onclick="phaseDice()" style="display:block">继续 — 观察灯的闪烁 ▶</button>
+      </div>
+    </div>` +
+    `<div id="endWin1" class="ending win1"></div>
+     <div id="endWin2" class="ending win2"></div>
+     <div id="endFail" class="ending fail"></div>`;
+}
+
+// ════════════════════════════════════════════
+// 掷骰子（A线/B线共用）
+// ════════════════════════════════════════════
+function phaseDice() {
+  G.phase = 'dice';
+  setStep(3);
+  clearIdle();
+
+  const isA = G.branch === 'a';
+  const context = isA
+    ? '你使劲擦拭照片背面的污渍……污迹很顽固，不确定能不能擦开。'
+    : '你盯着闪烁的灯光……短-短-长，短-短-长……好像是某种信号？但你不确定。';
+
+  const successFlavor = isA
+    ? '<b style="color:var(--cyan)">污渍慢慢散开了。</b>你看清楚了背面的字迹：<b>"检查通风管道。"</b>'
+    : '<b style="color:var(--cyan)">你发现了规律！</b>灯光在指向某个方向——<b>通风管道</b>。';
+
+  const failFlavor = isA
+    ? '污渍太顽固了。你用力擦，但字迹反而模糊了，什么也没看清。'
+    : '灯光的闪烁似乎只是随机故障。你没有找到任何规律。';
+
+  $('mainArea').innerHTML =
+    renderScene('','废弃实验室', '', isA
+      ? `你<em>用力擦拭</em>照片背面，能否看清楚上面的字迹，全靠运气了。`
+      : `你<em>盯着闪烁的灯光</em>，专注地寻找规律。能不能发现信号，全靠运气。`) +
+    `<div class="task-block">
+      <div class="task-header">
+        <span class="task-step-badge" style="border-color:var(--amber);color:var(--amber)">🎲 命运</span>
+        <span class="task-title">掷骰子 — 决定结果</span>
+      </div>
+      <div class="task-body">
+        <div class="dice-block">
+          <div class="dice-context">${context}<br><em>只有掷出 5 或 6，才能成功。</em></div>
+          <button class="dice-roll-btn" id="diceBtn" onclick="rollDice('${successFlavor}','${failFlavor}')">🎲 投掷</button>
+          <div class="dice-result-area" id="diceResultArea"></div>
+        </div>
+      </div>
+    </div>` +
+    `<div id="endWin1" class="ending win1"></div>
+     <div id="endWin2" class="ending win2"></div>
+     <div id="endFail" class="ending fail"></div>`;
+}
+
+function rollDice(successFlavor, failFlavor) {
+  $('diceBtn').disabled = true;
+  const n = Math.floor(Math.random() * 6) + 1;
+  G.diceSuccess = n >= 5;
+
+  const icons = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+  const area = $('diceResultArea');
+
+  area.innerHTML = `
+    <div class="dice-num ${G.diceSuccess?'success':'fail'}">${icons[n-1]}</div>
+    <div class="dice-verdict ${G.diceSuccess?'success':'fail'}">
+      ${G.diceSuccess ? `✓ 成功！（掷出 ${n}）` : `✗ 失败（掷出 ${n}，需要 5 或 6）`}
+    </div>
+    <div class="dice-flavor">${G.diceSuccess ? successFlavor : failFlavor}</div>
+    <button class="continue-btn show" onclick="phaseBranch2()" style="display:block;margin-top:20px">继续 ▶</button>`;
+
+  area.classList.add('show');
+}
+
+// ════════════════════════════════════════════
+// 第二分支选择
+// ════════════════════════════════════════════
+function phaseBranch2() {
+  G.phase = 'branch2';
+  setStep(4);
+  clearIdle();
+
+  const ascii = `  ┌───────────────────────────────────────┐
+  │  <span class="hi">🌀 通风管道面板</span>   <span class="hi2">📦 上锁的箱子</span>        │
+  │                                         │
+  │  <span style="color:var(--text-muted)">🔧 沿地面的水管</span>                      │
+  └───────────────────────────────────────┘`;
+
+  const story = `你重新扫视整个房间。三样东西引起了你的注意：墙上的<em>通风管道面板</em>、一个<em>上锁的箱子</em>，还有沿地面延伸的<em>水管</em>。${G.diceSuccess ? '你想起了刚才的线索：<b>检查通风管道</b>。' : '你没有找到任何线索，只能靠自己判断。'}`;
+
+  const ventBtn = G.diceSuccess
+    ? `<button class="choice-btn" id="choiceC" onclick="chooseB2('vent',this)">
+        <span class="icon">🌀</span> 检查通风管道 <span style="font-size:11px;color:var(--cyan);margin-left:4px">← 线索</span>
+       </button>`
+    : '';
+
+  const taskBody = `
+    <div class="choices-hint">你想检查哪里？选择之后需要用英文句子描述你的行动。</div>
+    <div class="choices">
+      ${ventBtn}
+      <button class="choice-btn" id="choiceD" onclick="chooseB2('box',this)"><span class="icon">📦</span> 检查箱子</button>
+      <button class="choice-btn" id="choiceE" onclick="chooseB2('pipe',this)"><span class="icon">🔧</span> 检查水管</button>
+    </div>
+    <div id="afterB2Choice"></div>`;
+
+  $('mainArea').innerHTML =
+    renderScene('','废弃实验室 · 全览', ascii, story) +
+    renderTask('第五步', '选择探索目标', taskBody) +
+    `<div id="endWin1" class="ending win1"></div>
+     <div id="endWin2" class="ending win2"></div>
+     <div id="endFail" class="ending fail"></div>`;
+}
+
+function chooseB2(choice, btn) {
+  document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+  btn.classList.add('selected');
+  phaseAttCount = 0;
+
+  const configs = {
+    vent:  { label:'走向通风管道（go to the ventilation panel）', hint:'go_to_table', placeholder:'e.g. I walk to the ventilation panel.', fn:'checkGoToVent', desc:'用英文句子描述你走向通风管道的动作。' },
+    box:   { label:'走向箱子（go to the box）', hint:'go_to_table', placeholder:'e.g. I go to the box.', fn:'checkGoToBox', desc:'用英文句子描述你走向箱子的动作。' },
+    pipe:  { label:'走向水管（go to the pipe）', hint:'go_to_table', placeholder:'e.g. I walk to the water pipe.', fn:'checkGoToPipe', desc:'用英文句子描述你走向水管的动作。' },
+  };
+
+  const cfg = configs[choice];
+  $('afterB2Choice').innerHTML = englishInput('inp_b2', cfg.fn, cfg.placeholder, cfg.hint, cfg.desc, cfg.label);
+
+  if (choice === 'vent') $('continueBtn').onclick = phaseVent;
+  else if (choice === 'box') $('continueBtn').onclick = phaseBox;
+  else $('continueBtn').onclick = phasePipe;
+}
+
+async function checkGoGeneric(inputId, action) {
+  const inp = $(inputId); if(!inp) return;
+  const val = inp.value.trim(); if(!val) return;
+
+  phaseAttCount++;
+  incAtt();
+
+  clearIdle();
+
+  disableInputs(inputId,'execBtn');
+  setLoading('loadingIndicator', true);
+  hide('feedbackBox'); hide('continueBtn');
+
+  const v = `Judge if the sentence means "walk to / go to / approach / move toward ${action}".
+Subject + verb (walk/go/move/head/approach) + destination. Imperative ok.
+PASS|Correct!
+FAIL|[error + tip]`;
+
+  const r = await callClaude(v, val);
+  setLoading('loadingIndicator', false);
+  enableInputs(inputId,'execBtn');
+
+  if (r.startsWith('PASS|')) {
+    if(phaseAttCount===1) G.firstSuccess++; else G.retrySuccess++;
+    G.log.push({step:`走向${action}`, att:phaseAttCount, ok:true});
+    $('inputBox').className='input-box ok';
+    showFeedback('feedbackBox','fbTitle','ok','✓ 句子正确', '很好！继续推进剧情。');
+    show('continueBtn');
+    phaseAttCount = 0;
+  } else {
+    $('inputBox').className='input-box error';
+    showErrorModal(r.slice(5), 'go_to_table');
+    inp.value='';
+  }
+}
+
+function checkGoToVent() { checkGoGeneric('inp_b2','the ventilation panel'); }
+function checkGoToBox()  { checkGoGeneric('inp_b2','the box'); }
+function checkGoToPipe() { checkGoGeneric('inp_b2','the water pipe'); }
+
+// ════════════════════════════════════════════
+// 通风管道线
+// ════════════════════════════════════════════
+function phaseVent() {
+  G.phase = 'vent';
+  setStep(5);
+  clearIdle();
+  phaseAttCount = 0;
+
+  const story = `通风管道面板上有一个<em>电子键盘</em>，屏幕上显示：<b>"ENTER COMMAND TO OPEN LARGE DOOR"</b>。管道足够宽，可以爬过去。这可能是出路。`;
+
+  const taskBody = englishInput(
+    'inpVent','checkVent',
+    'e.g. I open the large door. / Open the large door.',
+    'vent_command',
+    '按照屏幕提示，用英文输入指令，打开通风管道的大门。',
+    '打开大门（open the large door）'
+  );
+
+  $('mainArea').innerHTML =
+    renderScene('','废弃实验室 · 通风管道', '', story) +
+    renderTask('最终步骤', '输入指令开门', taskBody) +
+    `<div id="endWin1" class="ending win1"></div>
+     <div id="endWin2" class="ending win2"></div>
+     <div id="endFail" class="ending fail"></div>`;
+
+  $('continueBtn').onclick = () => showEnding('win1');
+}
+
+async function checkVent() {
+  const inp = $('inpVent'); if(!inp) return;
+  const val = inp.value.trim(); if(!val) return;
+
+  phaseAttCount++;
+  incAtt();
+
+  clearIdle();
+
+  disableInputs('inpVent','execBtn');
+  setLoading('loadingIndicator', true);
+  hide('feedbackBox'); hide('continueBtn');
+
+  const v = `Judge if the sentence means "open the large door / open the big door / open the vent door".
+Must include verb "open" + object (large/big door / vent door / door). Imperative or "I open" both fine.
+PASS|Correct!
+FAIL|[error + tip]`;
+
+  const r = await callClaude(v, val);
+  setLoading('loadingIndicator', false);
+
+  if (r.startsWith('PASS|')) {
+    if(phaseAttCount===1) G.firstSuccess++; else G.retrySuccess++;
+    G.log.push({step:'通风管道指令', att:phaseAttCount, ok:true});
+    enableInputs('inpVent','execBtn');
+    $('inputBox').className='input-box ok';
+    showFeedback('feedbackBox','fbTitle','ok','✓ 指令正确', '指令已接受！');
+    show('continueBtn');
+    phaseAttCount = 0;
+  } else {
+    enableInputs('inpVent','execBtn');
+    $('inputBox').className='input-box error';
+    showErrorModal(r.slice(5), 'vent_command');
+    inp.value='';
+  }
+}
+
+// ════════════════════════════════════════════
+// 箱子线（三个单词）
+// ════════════════════════════════════════════
+const BOX = [
+  { icon:'🍬', word:'sweet',  zh:'糖果',  hint:'box_sweet',  v:`Judge if input contains the word "sweet". Accept "sweet", "a sweet", any sentence with "sweet".\nPASS|Correct!\nFAIL|[hint about the first object — candy]` },
+  { icon:'🧥', word:'jacket', zh:'夹克',  hint:'box_jacket', v:`Judge if input contains the word "jacket". Accept "jacket", "a jacket", any sentence with "jacket".\nPASS|Correct!\nFAIL|[hint about the second object — a piece of clothing]` },
+  { icon:'👔', word:'belt',   zh:'腰带',  hint:'box_belt',   v:`Judge if input contains the word "belt". Accept "belt", "a belt", any sentence with "belt".\nPASS|Correct!\nFAIL|[hint about the third object — worn around the waist]` },
+];
+
+function phaseBox() {
+  G.phase = 'box';
+  setStep(5);
+  G.boxStep = 0;
+  renderBoxStep();
+}
+
+function renderBoxStep() {
+  clearIdle();
+  phaseAttCount = 0;
+
+  const story = `箱子的锁需要按顺序输入<em>三个英文单词</em>。箱盖上刻着：<b>"THE THREE THINGS YOU SAW"</b>。${G.diceSuccess || G.branch==='a' ? '你记得照片上的三样东西。' : '你没有找到线索，需要靠记忆或猜测。'}`;
+
+  const slots = BOX.map((b, i) => {
+    const state = i < G.boxStep ? 'done' : i === G.boxStep ? 'active' : '';
+    const wordDisplay = i < G.boxStep ? b.word.toUpperCase() : (i === G.boxStep ? '?' : '?');
+    return `<div class="box-slot ${state}"><span class="bs-icon">${b.icon}</span><span class="bs-word">${wordDisplay}</span></div>`;
+  }).join('');
+
+  const cur = BOX[G.boxStep];
+  const hasClue = G.diceSuccess || G.branch === 'a';
+
+  $('mainArea').innerHTML =
+    renderScene('','废弃实验室 · 箱子', '', story) +
+    `<div class="task-block">
+      <div class="task-header">
+        <span class="task-step-badge">第 ${G.boxStep+1}/3 个词</span>
+        <span class="task-title">输入密码 — ${cur.zh}（${cur.word}）</span>
+      </div>
+      <div class="task-body">
+        <div class="box-progress">${slots}</div>
+        ${!hasClue ? `<div class="feedback show hint" style="margin-bottom:12px"><div class="feedback-title">⚠ 无线索</div><div>你之前没有找到任何提示，需要靠记忆。仔细想想你在房间里看到了什么。</div></div>` : ''}
+        ${englishInput('inpBox','checkBox',`e.g. ${cur.word}`, cur.hint, `输入第 ${G.boxStep+1} 个单词（可以只输入单词，也可以写完整句子）。`, `第 ${G.boxStep+1} 个词：${cur.zh}（${cur.word}）`)}
+      </div>
+    </div>` +
+    `<div id="endWin1" class="ending win1"></div>
+     <div id="endWin2" class="ending win2"></div>
+     <div id="endFail" class="ending fail"></div>`;
+}
+
+async function checkBox() {
+  const inp = $('inpBox'); if(!inp) return;
+  const val = inp.value.trim(); if(!val) return;
+
+  phaseAttCount++;
+  incAtt();
+
+  clearIdle();
+
+  disableInputs('inpBox','execBtn');
+  setLoading('loadingIndicator', true);
+  hide('feedbackBox'); hide('continueBtn');
+
+  const cur = BOX[G.boxStep];
+  const r = await callClaude(cur.v, val);
+  setLoading('loadingIndicator', false);
+
+  if (r.startsWith('PASS|')) {
+    if(phaseAttCount===1) G.firstSuccess++; else G.retrySuccess++;
+    G.log.push({step:`箱子第${G.boxStep+1}词(${cur.word})`, att:phaseAttCount, ok:true});
+    G.boxStep++;
+    if (G.boxStep >= 3) {
+      showEnding('win2');
+    } else {
+      renderBoxStep();
+    }
+  } else {
+    enableInputs('inpBox','execBtn');
+    $('inputBox').className='input-box error';
+    showErrorModal(r.slice(5), cur.hint);
+    inp.value='';
+  }
+}
+
+// ════════════════════════════════════════════
+// 水管线（失败）
+// ════════════════════════════════════════════
+function phasePipe() {
+  G.phase = 'pipe';
+  setStep(5);
+  clearIdle();
+  phaseAttCount = 0;
+
+  const story = `你走近<em>水管</em>。水管沿着地面延伸，看上去有些松动。检查一下？`;
+
+  $('mainArea').innerHTML =
+    renderScene('','废弃实验室 · 水管', '', story) +
+    renderTask('最终步骤', '检查水管', englishInput(
+      'inpPipe','checkPipe',
+      'e.g. I examine the water pipe.',
+      'examine_pipe',
+      '用英文句子描述你检查水管的动作。',
+      '检查水管（examine the pipe）'
+    )) +
+    `<div id="endWin1" class="ending win1"></div>
+     <div id="endWin2" class="ending win2"></div>
+     <div id="endFail" class="ending fail"></div>`;
+}
+
+async function checkPipe() {
+  const inp = $('inpPipe'); if(!inp) return;
+  const val = inp.value.trim(); if(!val) return;
+
+  phaseAttCount++;
+  incAtt();
+
+  clearIdle();
+
+  disableInputs('inpPipe','execBtn');
+  setLoading('loadingIndicator', true);
+  hide('feedbackBox');
+
+  const v = `Judge if the sentence means "examine / check / look at / inspect the water pipe / pipe".
+PASS|Correct!
+FAIL|[tip]`;
+
+  const r = await callClaude(v, val);
+  setLoading('loadingIndicator', false);
+
+  if (r.startsWith('PASS|')) {
+    G.log.push({step:'检查水管', att:phaseAttCount, ok:true});
+    showFeedback('feedbackBox','fbTitle','error','⚠ 意外', '你抓住水管仔细查看，它突然脱落了！水从墙里喷出来……');
+    setTimeout(() => showEnding('fail'), 2500);
+  } else {
+    enableInputs('inpPipe','execBtn');
+    $('inputBox').className='input-box error';
+    showErrorModal(r.slice(5), 'examine_pipe');
+    inp.value='';
+  }
+}
+
+// ════════════════════════════════════════════
+// 结局
+// ════════════════════════════════════════════
+function showEnding(type) {
+  clearIdle();
+  setStep(TOTAL_STEPS);
+
+  const totalSteps = G.log.length || 1;
+  const firstPct = Math.round((G.firstSuccess / totalSteps) * 100);
+  const logHtml = buildLog();
+
+  const endConfigs = {
+    win1: {
+      tag:'✦ 特殊结局',
+      title:'成功逃脱',
+      story:'你爬过通风管道，冷空气扑面而来。实验室消失在黑暗中。你的直觉——还有你的英语——带你走了一条最快的路。',
+      color:'var(--cyan)'
+    },
+    win2: {
+      tag:'✦ 正常结局',
+      title:'解锁成功',
+      story:'箱子里有一扇隐藏的门。你输入了三个词——照片上的三样东西——锁弹开了。月光从门缝透进来。你自由了。',
+      color:'var(--green)'
+    },
+    fail: {
+      tag:'✗ 游戏结束',
+      title:'房间被淹',
+      story:'水管突然断裂，水迅速蔓延。你选错了方向。',
+      color:'var(--red)'
+    }
+  };
+
+  const c = endConfigs[type];
+
+  $('mainArea').innerHTML = `
+    <div class="ending ${type} show">
+      <div class="ending-tag">${c.tag}</div>
+      <div class="ending-title">${c.title}</div>
+      <div class="ending-story">${c.story}</div>
+      ${type !== 'fail' ? `
+      <div class="ending-stats">
+        <div class="e-stat"><div class="e-stat-val">${G.totalAtt}</div><div class="e-stat-lbl">总尝试次数</div></div>
+        <div class="e-stat"><div class="e-stat-val">${firstPct}%</div><div class="e-stat-lbl">首次通过率</div></div>
+        <div class="e-stat"><div class="e-stat-val">${G.retrySuccess}</div><div class="e-stat-lbl">改写成功次数</div></div>
+      </div>` : `
+      <div class="ending-stats">
+        <div class="e-stat"><div class="e-stat-val">${G.totalAtt}</div><div class="e-stat-lbl">总尝试次数</div></div>
+      </div>`}
+      <button class="restart-btn" onclick="restart()">重新开始</button>
+      ${logHtml}
+    </div>`;
+}
+
+function buildLog() {
+  if (!G.log.length) return '';
+  const totalSteps = G.log.length;
+  const firstPct = Math.round((G.firstSuccess / totalSteps) * 100);
+  const rows = G.log.map(l =>
+    `<span class="${l.ok?'lv':'lf'}">▶ ${l.step}</span> — ${l.att}次尝试，${l.ok?'<span class="lv">成功</span>':'<span class="lf">未完成</span>'}<br>`
+  ).join('');
+
+  const exportData = {
+    时间: new Date().toLocaleString('zh-CN'),
+    总尝试次数: G.totalAtt,
+    首次通过次数: G.firstSuccess,
+    改写成功次数: G.retrySuccess,
+    首次通过率: firstPct + '%',
+    各步骤详情: G.log
+  };
+
+  return `
+    <div class="data-log">
+      <div class="data-log-title">// 本局数据记录</div>
+      <div class="data-log-body">
+        ${rows}
+        <br>总尝试：<span class="lv">${G.totalAtt}</span> 次 &nbsp;|&nbsp;
+        首次成功：<span class="lv">${G.firstSuccess}</span> 次 &nbsp;|&nbsp;
+        改写成功：<span class="lv">${G.retrySuccess}</span> 次
+        <br><br>
+        <button onclick='exportLog(${JSON.stringify(exportData).replace(/'/g,"&#39;")})' style="background:transparent;border:1px solid var(--cyan);color:var(--cyan);font-family:var(--sans);font-size:13px;padding:7px 18px;cursor:pointer;border-radius:4px;transition:all 0.15s;" onmouseover="this.style.background='var(--cyan-glow)'" onmouseout="this.style.background='transparent'">
+          ↓ 导出数据 JSON
+        </button>
+      </div>
+    </div>`;
+}
+
+function exportLog(data) {
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `密室404_数据_${new Date().toLocaleDateString('zh-CN').replace(/\//g,'-')}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ════════════════════════════════════════════
+// 重置
+// ════════════════════════════════════════════
+function restart() {
+  Object.assign(G, {
+    branch:null, diceSuccess:false, phase:'start',
+    totalAtt:0, firstSuccess:0, retrySuccess:0,
+    log:[], idleTimer:null, boxStep:0
+  });
+  phaseAttCount = 0;
+  phaseStart();
+}
+
+// ════════════════════════════════════════════
+// 错误弹窗
+// ════════════════════════════════════════════
+let modalTimer = null;
+let modalCountdown = null;
+
+function showErrorModal(errorText, hintKey) {
+  closeModal();
+
+  const hint = HINTS[hintKey] || '试试在句子里加一个动词。';
+  let secs = 20;
+
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.id = 'errorModal';
+  overlay.onclick = closeModal;
+
+  overlay.innerHTML = `
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-timer-bar" id="modalTimerBar"></div>
+      <div class="modal-tag">
+        ✗ 需要修改
+        <span class="countdown" id="modalCountdownText">自动关闭 ${secs}s</span>
+      </div>
+      <div class="modal-error-text">${errorText}</div>
+      <div class="modal-hint-label">💡 修改建议</div>
+      <div class="modal-hint-text">${hint}</div>
+      <div class="modal-dismiss">轻点任意处关闭</div>
+    </div>`;
+
+  document.body.appendChild(overlay);
+
+  // 倒计时文字
+  modalCountdown = setInterval(() => {
+    secs--;
+    const el = document.getElementById('modalCountdownText');
+    if (el) el.textContent = `自动关闭 ${secs}s`;
+    if (secs <= 0) closeModal();
+  }, 1000);
+
+  // 20s 后自动关闭
+  modalTimer = setTimeout(closeModal, 20000);
+}
+
+function closeModal() {
+  const el = document.getElementById('errorModal');
+  if (el) el.remove();
+  if (modalTimer) { clearTimeout(modalTimer); modalTimer = null; }
+  if (modalCountdown) { clearInterval(modalCountdown); modalCountdown = null; }
+}
+
+// ── 启动 ──
+phaseStart();
+</script>
+</body>
+</html>
